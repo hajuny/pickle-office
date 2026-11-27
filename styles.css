@@ -198,9 +198,9 @@ input::placeholder, textarea::placeholder{ color: #B7A897; }
   cursor: pointer;
   transition: background .18s ease, border-color .18s ease, box-shadow .18s ease;
 }
-.zone[data-room="meeting"]{ left: 1.4%;  top: 16%; width: 31%; height: 69%; }
-.zone[data-room="work"]{    left: 30.5%; top: 3%;  width: 38%; height: 92%; }
-.zone[data-room="lounge"]{  left: 65.5%; top: 36%; width: 33%; height: 50%; }
+.zone[data-room="meeting"]{ left: 0.8%;  top: 19%; width: 30%; height: 66%; }
+.zone[data-room="work"]{    left: 29.5%; top: 9%;  width: 42%; height: 76%; }
+.zone[data-room="lounge"]{  left: 70%;   top: 40%; width: 29%; height: 42%; }
 .zone:hover, .zone:focus-visible{
   background: rgba(255,255,255,.30);
   border-color: rgba(150,110,60,.75);
@@ -431,16 +431,16 @@ input::placeholder, textarea::placeholder{ color: #B7A897; }
 .cal-head span:last-child{ color: #7C93B8; }
 .day{
   position: relative;
-  aspect-ratio: 1 / 1;
+  height: clamp(34px, 4.2vw, 46px);
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-  border-radius: 12px;
+  border-radius: 10px;
   border: 1px solid transparent;
-  background: transparent;
+  background: #FCF9F2;
   font-size: 13px; color: var(--ink);
   transition: background .14s, border-color .14s;
 }
 .day:hover{ background: #F7EFE1; }
-.day.out{ color: #C9BCAC; }
+.day.out{ background: transparent; color: #C9BCAC; }
 .day.sun{ color: #C6807A; }
 .day.sat{ color: #7C93B8; }
 .day.is-today{ background: #F3E7D2; border-color: #E3D0B3; font-weight: 700; }
