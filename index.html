@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>본부 오피스 · 피클 합동 비서실</title>
+<meta name="description" content="하준 &amp; 애라 합동 비서실 — 방마다 비서들이 일하는 실시간 오피스">
+<meta name="theme-color" content="#FAF6EE">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FAF6EE'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle'%3E%F0%9F%8F%A2%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app">
+
+  <nav class="tabbar" id="tabbar" aria-label="메뉴">
+    <button class="tab is-active" data-view="map">맵</button>
+    <button class="tab" data-view="chat">회의실</button>
+    <button class="tab" data-view="dash">대시보드</button>
+    <button class="tab" data-view="cal">캘린더</button>
+    <button class="tab" data-view="work">작업실</button>
+    <button class="tab" data-view="members">멤버·초대</button>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-top">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">🏢</span>
+        <div class="brand-text">
+          <h1>본부 오피스</h1>
+          <p class="sub">하준 &amp; 애라 합동 비서실</p>
+        </div>
+      </div>
+      <div class="toggles">
+        <div class="seg" id="modeSeg" role="group" aria-label="화면 모드">
+          <button data-mode="soft" class="is-on">기본</button>
+          <button data-mode="pixel">픽셀</button>
+        </div>
+        <button class="ghost motion" id="motionBtn" aria-pressed="true">움직임 ON</button>
+      </div>
+    </div>
+
+    <p class="lede">공간을 눌러 들어가 보세요. 방마다 비서들이 일하고 있어요.</p>
+
+    <div class="pills">
+      <span class="pill"><i class="dot sage"></i><b id="roomCount">3</b>개 방 가동</span>
+      <span class="pill"><i class="dot lilac"></i><b id="onCount">0</b>명 ON</span>
+      <span class="pill" id="clockPill"><i class="dot amber"></i><span id="clock">--:--</span></span>
+      <span class="pill" id="connPill"><i class="dot gray"></i><span id="connText">연결 중…</span></span>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ MAP ============ -->
+    <section class="view is-active" id="view-map">
+      <div class="map-card">
+        <div class="map-stage" id="mapStage">
+          <picture>
+            <source srcset="assets/office-map.webp" type="image/webp">
+            <img class="map-img" src="assets/office-map.jpg" alt="아이소메트릭 사무실 그림: 왼쪽 대회의실, 가운데 지휘·작업실, 오른쪽 수다 라운지">
+          </picture>
+          <div class="zone" data-room="meeting" aria-label="대회의실 열기">
+            <span class="zone-badge"><i style="background:#C9A274"></i>대회의실</span>
+            <div class="sprites" data-sprites="meeting"></div>
+          </div>
+          <div class="zone" data-room="work" aria-label="지휘·작업실 열기">
+            <span class="zone-badge"><i style="background:#8FAE82"></i>지휘·작업실</span>
+            <div class="sprites" data-sprites="work"></div>
+          </div>
+          <div class="zone" data-room="lounge" aria-label="수다 라운지 열기">
+            <span class="zone-badge"><i style="background:#E0A9A1"></i>수다 라운지</span>
+            <div class="sprites" data-sprites="lounge"></div>
+          </div>
+        </div>
+        <p class="map-hint">클릭 공간을 열면 지시·메모·회의가 이어집니다</p>
+      </div>
+
+      <div class="panel mybar">
+        <div class="mybar-head">
+          <span class="label">내 자리</span>
+          <span class="me-line"><span class="mini-avatar" id="meAvatar">·</span><b id="meName">아직 정하지 않음</b></span>
+          <button class="ghost small" id="switchMe">바꾸기</button>
+        </div>
+        <div class="chips" id="roomChips"></div>
+        <div class="row-form">
+          <input id="statusInput" maxlength="40" placeholder="지금 하는 일 (예: 📊 일정 조율 중)">
+          <button class="primary small" id="statusSave">올리기</button>
+        </div>
+      </div>
+
+      <div class="map-actions">
+        <button class="primary" id="openAdd">＋ 친구 · 피클 추가</button>
+        <button class="ghost" id="copyInviteTop">초대 링크 복사</button>
+      </div>
+    </section>
+
+    <!-- ============ CHAT ============ -->
+    <section class="view" id="view-chat">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>회의실</h2>
+          <span class="muted" id="chatWhere"></span>
+        </div>
+        <div class="chips" id="chatRooms"></div>
+        <div class="chat-list" id="chatList"></div>
+        <form class="composer" id="chatForm" autocomplete="off">
+          <input id="chatInput" maxlength="500" placeholder="메시지를 남겨 보세요…">
+          <button class="primary" type="submit">보내기</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============ DASHBOARD ============ -->
+    <section class="view" id="view-dash">
+      <div class="stats" id="stats"></div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>지시 · 할 일</h2>
+          <span class="muted" id="taskCount"></span>
+        </div>
+        <form class="row-form" id="taskForm" autocomplete="off">
+          <input id="taskInput" maxlength="120" placeholder="예: 청주 동행 차량·시간 확정">
+          <select id="taskWho" aria-label="담당"></select>
+          <button class="primary" type="submit">추가</button>
+        </form>
+        <ul class="task-list" id="taskList"></ul>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>방 현황</h2></div>
+        <div class="rooms-status" id="roomsStatus"></div>
+      </div>
+    </section>
+
+    <!-- ============ CALENDAR ============ -->
+    <section class="view" id="view-cal">
+      <div class="panel">
+        <div class="panel-head">
+          <h2 id="calTitle">—</h2>
+          <div class="cal-nav">
+            <button class="ghost small" id="calPrev" aria-label="이전 달">‹</button>
+            <button class="ghost small" id="calToday">오늘</button>
+            <button class="ghost small" id="calNext" aria-label="다음 달">›</button>
+          </div>
+        </div>
+        <div class="cal-head">
+          <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2 id="calDayTitle">—</h2>
+          <span class="muted" id="calDayCount"></span>
+        </div>
+        <form class="row-form" id="calForm" autocomplete="off">
+          <input type="date" id="calDate" aria-label="날짜">
+          <input id="calNoteInput" maxlength="120" placeholder="예: 오전 청주 동행">
+          <button class="primary" type="submit">추가</button>
+        </form>
+        <ul class="note-list" id="calList"></ul>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>다가오는 일정</h2></div>
+        <ul class="note-list" id="calUpcoming"></ul>
+      </div>
+    </section>
+
+    <!-- ============ WORKROOM MEMOS ============ -->
+    <section class="view" id="view-work">
+      <div class="memo-grid" id="memoGrid"></div>
+    </section>
+
+    <!-- ============ MEMBERS ============ -->
+    <section class="view" id="view-members">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>멤버 · 초대</h2>
+          <button class="primary small" id="openAdd2">＋ 멤버 추가</button>
+        </div>
+        <div class="member-grid" id="memberGrid"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>초대 링크</h2></div>
+        <p class="muted">이 링크를 보내면 상대가 자기 이름과 피클 이름을 넣고 바로 합류해요.</p>
+        <div class="row-form">
+          <input id="inviteLink" readonly>
+          <button class="ghost" id="copyInvite">복사</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>이 오피스 정보</h2></div>
+        <ul class="kv">
+          <li><span>저장소</span><b>Firebase Realtime Database</b></li>
+          <li><span>프로젝트</span><b>pickle-office-hajun</b></li>
+          <li><span>웹사이트</span><b>GitHub Pages · hajuny/pickle-office</b></li>
+          <li><span>동기화</span><b>모든 기기 실시간</b></li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <span>피클 합동 비서실</span>
+    <span class="sep">·</span>
+    <span>실시간 동기화</span>
+    <span class="sep">·</span>
+    <span id="footMembers">0명의 비서</span>
+  </footer>
+</div>
+
+<!-- ============ WHO MODAL ============ -->
+<div class="modal" id="whoModal" hidden>
+  <div class="modal-card">
+    <h2>어느 분이세요?</h2>
+    <p class="muted">고르면 이 기기에서 그 멤버로 참여해요.</p>
+    <div class="who-list" id="whoList"></div>
+    <div class="modal-actions">
+      <button class="primary" id="whoNew">새 멤버로 참여</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ADD MEMBER MODAL ============ -->
+<div class="modal" id="addModal" hidden>
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2>멤버 · 피클 추가</h2>
+      <button class="ghost small" id="addClose" aria-label="닫기">닫기</button>
+    </div>
+    <p class="muted" id="addHint">이름과 피클 이름만 정하면 바로 합류해요.</p>
+    <form id="addForm" autocomplete="off">
+      <label class="field"><span>이름</span><input id="fName" maxlength="20" placeholder="예: 황하준" required></label>
+      <label class="field"><span>피클 이름</span><input id="fPickle" maxlength="20" placeholder="예: 앙고"></label>
+      <label class="field"><span>자음 · 한 글자</span><input id="fConsonant" maxlength="1" placeholder="ㅇ" value="ㅇ"></label>
+      <div class="field"><span>색</span>
+        <div class="swatches" id="swatches"></div>
+      </div>
+      <label class="field"><span>역할</span><input id="fRole" maxlength="30" placeholder="예: 공군본부 · 전력기획"></label>
+      <label class="field"><span>지금 있는 방</span>
+        <select id="fRoom">
+          <option value="meeting">대회의실</option>
+          <option value="work">지휘·작업실</option>
+          <option value="lounge">수다 라운지</option>
+        </select>
+      </label>
+      <label class="field"><span>지금 하는 일</span><input id="fStatus" maxlength="40" placeholder="예: 📊 일정 조율 중"></label>
+      <div class="modal-actions">
+        <button class="primary" type="submit">추가하고 합류</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
