@@ -603,9 +603,10 @@ body.pixel .tab, body.pixel .pill, body.pixel .chip, body.pixel .ghost, body.pix
 }
 body.pixel .bubble::after{ display: none; }
 body.pixel .brand-mark{ border-radius: 6px; box-shadow: 3px 3px 0 rgba(120,92,58,.16); }
-body.pixel h1, body.pixel h2, body.pixel .stat .v{ font-family: "Press Start 2P", "Jua", monospace; letter-spacing: 0; }
-body.pixel h1{ font-size: 20px; line-height: 1.35; }
-body.pixel .panel-head h2{ font-size: 13px; }
+body.pixel h1, body.pixel h2{ letter-spacing: -.02em; }
+body.pixel #clock, body.pixel .stat .v, body.pixel .pill b{ font-family: "Press Start 2P", monospace; }
+body.pixel #clock{ font-size: 11px; letter-spacing: -.5px; }
+body.pixel .stat .v{ font-size: 18px; letter-spacing: -1px; }
 body.pixel .clock{ font-family: "Press Start 2P", monospace; }
 body.pixel .map-stage::after{
   content: ""; position: absolute; inset: 0; pointer-events: none;
