@@ -151,23 +151,33 @@ function seed() {
    presence
    --------------------------------------------------------- */
 let hbTimer = null;
+let hbWho = null;
+let lastBeat = 0;
 
-function beat() {
+function beat(force = false) {
   const m = meMember();
   if (!m) return;
+  const now = Date.now();
+  if (!force && now - lastBeat < 12000) return; // throttle: never write in a loop
+  lastBeat = now;
   update(ref(db, `${OFFICE}/members/${state.me}`), { lastSeen: serverTimestamp() }).catch(() => {});
 }
 
 function startHeartbeat() {
-  stopHeartbeat();
   if (!meMember()) return;
-  beat();
-  hbTimer = setInterval(beat, 25000);
+  if (hbTimer && hbWho === state.me) return;   // already running for this member
+  stopHeartbeat();
+  hbWho = state.me;
+  beat(true);
+  hbTimer = setInterval(() => beat(), 25000);
 }
-function stopHeartbeat() { if (hbTimer) { clearInterval(hbTimer); hbTimer = null; } }
+function stopHeartbeat() {
+  if (hbTimer) { clearInterval(hbTimer); hbTimer = null; }
+  hbWho = null;
+}
 
 document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "visible") beat();
+  if (document.visibilityState === "visible") beat(true);
 });
 
 /* ---------------------------------------------------------
