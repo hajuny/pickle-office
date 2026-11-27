@@ -195,7 +195,7 @@ input::placeholder, textarea::placeholder{ color: #B7A897; }
 
 .zone{
   position: absolute;
-  border: 2px dashed rgba(150,118,76,.42);
+  border: 2px dashed rgba(144,110,66,.55);
   border-radius: 20px;
   cursor: pointer;
   transition: background .18s ease, border-color .18s ease, box-shadow .18s ease;
