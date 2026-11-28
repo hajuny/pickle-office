@@ -307,7 +307,7 @@ function petSVG(m, cls = "") {
 
 function animalLabel(m) {
   const a = ANIMALS[memberAnimal(m)];
-  return a ? a.emoji + " " + a.name : "🐾";
+  return a ? a.name : "";
 }
 
 const ACT = {
