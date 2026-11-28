@@ -474,7 +474,8 @@ input::placeholder, textarea::placeholder{ color: #B7A897; }
 .uc-head .pet{ width: 36px; }
 .uc-id{ flex: 1; min-width: 0; }
 .uc-id b{ display: block; font-size: 14px; line-height: 1.3; }
-.uc-id span{ display: block; font-size: 11.5px; color: var(--brown-deep); }
+.uc-id > span{ display: block; font-size: 11.5px; color: var(--brown-deep); }
+.uc-id .tag-me{ display: inline-block; font-size: 10px; color: #FFF9F0; }
 .uc-badge{
   flex: 0 0 auto;
   font-size: 10.5px; white-space: nowrap;

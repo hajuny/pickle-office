@@ -634,10 +634,10 @@ function renderDash() {
    render: pickle usage
    --------------------------------------------------------- */
 const USAGE_METRICS = [
-  { k: "chats", label: "대화" },
-  { k: "tasks", label: "할 일" },
-  { k: "briefings", label: "브리핑" },
-  { k: "automations", label: "자동화" }
+  { k: "chats", label: "대화", goal: 10 },
+  { k: "tasks", label: "할 일", goal: 5 },
+  { k: "briefings", label: "브리핑", goal: 3 },
+  { k: "automations", label: "자동화", goal: 3 }
 ];
 
 function num(v) {
@@ -685,15 +685,13 @@ function renderUsage() {
   if (!grid) return;
   const members = list(state.data.members);
   const data = members.map((m) => ({ m, u: usageOf(m.id) }));
-  const max = {};
-  USAGE_METRICS.forEach(({ k }) => { max[k] = Math.max(1, ...data.map((d) => d.u[k])); });
 
   grid.innerHTML = data.length ? data.map(({ m, u }) => {
     const badge = usageBadge(u.total);
     const rows = USAGE_METRICS.map((met) => {
       const v = u[met.k];
-      const w = v ? Math.max(8, Math.round((v / max[met.k]) * 100)) : 0;
-      return `<div class="uc-row"><span class="lbl">${met.label}</span><span class="bar ${met.k}"><i style="width:${w}%"></i></span><span class="num">${v}</span></div>`;
+      const w = v ? Math.min(100, Math.max(8, Math.round((v / met.goal) * 100))) : 0;
+      return `<div class="uc-row" title="${met.label} ${v}건 · 하루 기준 ${met.goal}건"><span class="lbl">${met.label}</span><span class="bar ${met.k}"><i style="width:${w}%"></i></span><span class="num">${v}</span></div>`;
     }).join("");
     const foot = u.updatedAt
       ? `🕒 ${esc(memberPickle(m.id))} 기록 · ${ago(u.updatedAt)}${u.note ? " · " + esc(u.note) : ""}`
