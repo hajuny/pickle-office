@@ -34,7 +34,7 @@ const ROOMS = {
 const ROOM_IDS = Object.keys(ROOMS);
 
 const SLOTS = {
-  meeting: [[28, 58], [60, 51], [43, 31], [20, 77], [78, 73], [52, 69], [34, 42], [68, 34]],
+  meeting: [[40, 60], [62, 50], [52, 32], [33, 76], [80, 72], [56, 68], [45, 44], [70, 34]],
   work:    [[26, 44], [58, 36], [78, 60], [36, 70], [64, 78], [16, 62], [48, 55], [86, 40]],
   lounge:  [[58, 58], [30, 64], [46, 36], [80, 70], [22, 42], [52, 74], [40, 48], [70, 44]]
 };
@@ -941,7 +941,7 @@ async function saveAnimal() {
   if (!meMember()) return openWho();
   await update(ref(db, `${OFFICE}/members/${state.me}`), { animal: state.myAnimal, color: state.myColor });
   closeModal($("#animalModal"));
-  toast(`${ANIMALS[state.myAnimal].name}으로 바꿨어요`);
+  toast(`${ANIMALS[state.myAnimal].name}로 바꿨어요`);
 }
 
 function renderAnimalGrid(sel, color, target) {
