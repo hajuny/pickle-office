@@ -41,6 +41,294 @@ const SLOTS = {
 
 const PALETTE = ["#B39DDB", "#E0A9A1", "#8FAE82", "#E8B86B", "#8FB8CB", "#E7B48A", "#9CC9B4", "#C58C7A"];
 
+/* ---------------------------------------------------------
+   animal characters — 20x22 pixel sprites (crisp, colour-keyed)
+   o outline · f fur · d fur-deep · w light · p pink · b blush
+   e eye · h white · n nose · y beak · t teeth · k black · a collar
+   --------------------------------------------------------- */
+const SPRITES = {
+  rabbit: [
+    "....ooo......ooo....",
+    "...offfo....offfo...",
+    "...ofpfo....ofpfo...",
+    "...ofpfo....ofpfo...",
+    "...ofpfo....ofpfo...",
+    "...ofpfoooooofpfo...",
+    "...ofpffffffffpfo...",
+    "...offffffffffffo...",
+    "...offffffffffffo...",
+    "..offffffffffffffo..",
+    "..offheeffffeehffo..",
+    "..offeeeffffeeeffo..",
+    "..offeeeffffeeeffo..",
+    "..offffffppffffffo..",
+    ".obbfffffppfffffbbo.",
+    ".obbfffffttfffffbbo.",
+    "..oooffffttffffooo..",
+    ".....ooffnnffoo.....",
+    "....oooooooooooo....",
+    "...oaaaaaaaaaaaao...",
+    "...oaaaaaaaaaaaao...",
+    "....oooooooooooo....",
+  ],
+  cat: [
+    "....................",
+    "....................",
+    "...o...........o....",
+    "..ofo.........ofo...",
+    "..offo.......offo...",
+    ".offffoooooooffffo..",
+    ".ofppfffffffffppfo..",
+    ".offfffffffffffffo..",
+    "..ooffffffffffffo...",
+    "..offffffffffffffo..",
+    "..offheeffffeehffo..",
+    "..offeeeffffeeeffo..",
+    "..offeeeffffeeeffo..",
+    "..offffffppffffffo..",
+    ".obbfffffppfffffbbo.",
+    ".obbfffwnwwnwfffbbo.",
+    ".ooooffwwnnwwffoooo.",
+    ".....oofwwwwfoo.....",
+    "....oooooooooooo....",
+    "...oaaaaaaaaaaaao...",
+    "...oaaaaaaaaaaaao...",
+    "....oooooooooooo....",
+  ],
+  fox: [
+    "....................",
+    "....................",
+    "...o...........o....",
+    "..odo.........odo...",
+    "..odfo.......ofdo...",
+    ".offfo.ooooooofffo..",
+    ".offffoffffffffffo..",
+    ".offfffffffffffffo..",
+    "..ooffffffffffffoo..",
+    ".oddffffffffffffddo.",
+    ".oddfheeffffeehfddo.",
+    "..offeeeffffeeeffo..",
+    "..offeeeffffeeeffo..",
+    "..offffffnnffffffo..",
+    ".obbffffwnnwffffbbo.",
+    ".obbffwwnwwnwwffbbo.",
+    "..ooofwwwnnwwwfooo..",
+    ".....oowwwwwwoo.....",
+    "....ooooowwooooo....",
+    "...oaaaaaaaaaaaao...",
+    "...oaaaaaaaaaaaao...",
+    "....oooooooooooo....",
+  ],
+  dog: [
+    "....................",
+    "....................",
+    "....................",
+    "....................",
+    "....................",
+    ".oooo...oooo...oooo.",
+    "oddddoooffffoooddddo",
+    "oddddoffffffffoddddo",
+    "oddddffffffffffddddo",
+    "odddffffffffffffdddo",
+    "odddfheeffffeehfdddo",
+    "oddffeeeffffeeeffddo",
+    "oddffeeeffffeeeffddo",
+    "odddfffffnnfffffdddo",
+    "odbbffffwnnwffffbbdo",
+    "odbbffwwnwwnwwffbbdo",
+    ".oooofwwwnnwwwfoooo.",
+    ".....owwwwwwwwo.....",
+    "....oooowppwoooo....",
+    "...oaaaaaaaaaaaao...",
+    "...oaaaaaaaaaaaao...",
+    "....oooooooooooo....",
+  ],
+  bear: [
+    "....................",
+    "....................",
+    "....................",
+    "....ooo......ooo....",
+    "...offfo....offfo...",
+    "..offfffoooofffffo..",
+    "..offffffffffffffo..",
+    "..offffffffffffffo..",
+    "...offffffffffffo...",
+    "..offffffffffffffo..",
+    "..offheeffffeehffo..",
+    "..offeeeffffeeeffo..",
+    "..offeeeffffeeeffo..",
+    "..offffffnnffffffo..",
+    ".obbffffwnnwffffbbo.",
+    ".obbfffwnwwnwfffbbo.",
+    "..oooffwwnnwwffooo..",
+    ".....oowwwwwwoo.....",
+    "....oooooooooooo....",
+    "...oaaaaaaaaaaaao...",
+    "...oaaaaaaaaaaaao...",
+    "....oooooooooooo....",
+  ],
+  panda: [
+    "....................",
+    "....................",
+    "...oooo......oooo...",
+    "..okkkko....okkkko..",
+    ".okkkkkko..okkkkkko.",
+    ".okkkkkkooookkkkkko.",
+    ".okkkkkffffffkkkkko.",
+    "..okkffffffffffkko..",
+    "...offffffffffffo...",
+    "..offkkkffffkkkffo..",
+    "..ofkheekffkeehkfo..",
+    "..ofkeeekffkeeekfo..",
+    "..ofkeeekffkeeekfo..",
+    "..offkkkfnnfkkkffo..",
+    ".obbfffffnnfffffbbo.",
+    ".obbffffnffnffffbbo.",
+    "..oooffffnnffffooo..",
+    ".....ooffffffoo.....",
+    "....oooooooooooo....",
+    "...oaaaaaaaaaaaao...",
+    "...oaaaaaaaaaaaao...",
+    "....oooooooooooo....",
+  ],
+  hamster: [
+    "....................",
+    "....................",
+    "....................",
+    "....................",
+    "....................",
+    "...oooooooooooooo...",
+    "..offffffffffffffo..",
+    "..offffffffffffffo..",
+    "..offffffffffffffo..",
+    "..offffffffffffffo..",
+    "..offheeffffeehffo..",
+    "..offeeeffffeeeffo..",
+    "..offeeeffffeeeffo..",
+    "..offffffppffffffo..",
+    ".obbfffwwppwwfffbbo.",
+    ".obbffwwwttwwwffbbo.",
+    "..ooofwwwttwwwfooo..",
+    ".....oowwnnwwoo.....",
+    "....oooooooooooo....",
+    "...oaaaaaaaaaaaao...",
+    "...oaaaaaaaaaaaao...",
+    "....oooooooooooo....",
+  ],
+  chick: [
+    "....................",
+    ".........oo.........",
+    "........oddo........",
+    ".......oddddo.......",
+    "........oooo........",
+    ".........oo.........",
+    "......oooffooo......",
+    ".....offffffffo.....",
+    "....offffffffffo....",
+    "...offffffffffffo...",
+    "..offheeffffeehffo..",
+    "..offeeeffffeeeffo..",
+    "..offeeeffffeeeffo..",
+    "..offffffffffffffo..",
+    ".obbffffffffffffbbo.",
+    ".obbfffffyyfffffbbo.",
+    "..ooffffyyyyffffoo..",
+    "....ooffffffffoo....",
+    "....ooooffffoooo....",
+    "...oaaaaaaaaaaaao...",
+    "...oaaaaaaaaaaaao...",
+    "....oooooooooooo....",
+  ],
+};
+
+const ANIMALS = {
+  rabbit:  { name: "토끼",   emoji: "🐰" },
+  cat:     { name: "고양이", emoji: "🐱" },
+  fox:     { name: "여우",   emoji: "🦊" },
+  dog:     { name: "강아지", emoji: "🐶" },
+  bear:    { name: "곰돌이", emoji: "🐻" },
+  panda:   { name: "판다",   emoji: "🐼" },
+  hamster: { name: "햄스터", emoji: "🐹" },
+  chick:   { name: "병아리", emoji: "🐥" }
+};
+const ANIMAL_KEYS = Object.keys(ANIMALS);
+
+const FUR_HEX = {
+  rabbit:  { f: "#F7EEE3", d: "#DFCBB8", w: "#FFFDF7", p: "#F3A8B2", k: "#463A2E" },
+  cat:     { f: "#EEB068", d: "#CD8C4A", w: "#FDF0DE", p: "#F0A0A0", k: "#463A2E" },
+  fox:     { f: "#EB924C", d: "#92542A", w: "#FDF5E8", p: "#F0A096", k: "#463A2E" },
+  dog:     { f: "#CE9E6E", d: "#8C623E", w: "#FAF0E2", p: "#EB9B96", k: "#463A2E" },
+  bear:    { f: "#9E7050", d: "#845E40", w: "#E4C7A4", p: "#DE968C", k: "#463A2E" },
+  panda:   { f: "#FCFAF6", d: "#DFD8CD", w: "#FFFFFF", p: "#F0AAAA", k: "#3C3632" },
+  hamster: { f: "#F2C884", d: "#C69A5C", w: "#FCF6E8", p: "#F0A09E", k: "#463A2E" },
+  chick:   { f: "#FAD25C", d: "#DEAC3C", w: "#FFF6D4", p: "#F0A082", k: "#463A2E" }
+};
+const CHAR_HEX = { o: "#56422F", e: "#36291F", h: "#FFFFFF", b: "#F3B2AE", n: "#4A3628", y: "#F08E36", t: "#E8EEF4" };
+
+// 처음 기본값: 하준 = 여우, 애라 = 토끼
+const DEFAULT_ANIMAL = { m_hajun: "fox", m_ara: "rabbit" };
+
+function buildSprites() {
+  if (document.getElementById("animal-defs")) return;
+  const syms = ANIMAL_KEYS.map((key) => {
+    const fur = FUR_HEX[key] || {};
+    const groups = new Map();
+    SPRITES[key].forEach((row, y) => {
+      for (let x = 0; x < row.length; x++) {
+        const ch = row[x];
+        if (ch === ".") continue;
+        const hex = ch === "a" ? "currentColor" : (CHAR_HEX[ch] || fur[ch] || "#000000");
+        if (!groups.has(hex)) groups.set(hex, []);
+        groups.get(hex).push(`M${x} ${y}h1v1h-1z`);
+      }
+    });
+    const paths = [...groups].map(([hex, d]) => `<path fill="${hex}" d="${d.join("")}"/>`).join("");
+    return `<symbol id="animal-${key}" viewBox="0 0 20 22">${paths}</symbol>`;
+  }).join("");
+  document.body.insertAdjacentHTML("afterbegin",
+    `<svg id="animal-defs" class="sprite-defs" aria-hidden="true" width="0" height="0">${syms}</svg>`);
+}
+
+function memberAnimal(m) {
+  if (!m) return "rabbit";
+  if (m.animal && ANIMALS[m.animal]) return m.animal;
+  if (DEFAULT_ANIMAL[m.id]) return DEFAULT_ANIMAL[m.id];
+  const s = String(m.id || m.name || "x");
+  let h = 0;
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 9973;
+  return ANIMAL_KEYS[h % ANIMAL_KEYS.length];
+}
+
+function petSVG(m, cls = "") {
+  const key = memberAnimal(m);
+  const c = (m && m.color) || "#B39DDB";
+  return `<svg class="animal ${cls}" viewBox="0 0 20 22" aria-hidden="true" style="color:${esc(c)}"><use href="#animal-${key}"></use></svg>`;
+}
+
+function animalLabel(m) {
+  const a = ANIMALS[memberAnimal(m)];
+  return a ? a.emoji + " " + a.name : "🐾";
+}
+
+const ACT = {
+  work:    { emoji: "💻", label: "작업 중" },
+  meeting: { emoji: "💬", label: "회의 중" },
+  rest:    { emoji: "☕", label: "쉬는 중" },
+  away:    { emoji: "💤", label: "자리 비움" }
+};
+
+function activityOf(m) {
+  if (!m || !isOnline(m)) return ACT.away;
+  const st = String(m.status || "");
+  if (/회의|미팅|통화|면접/.test(st)) return ACT.meeting;
+  if (/☕|휴식|쉬는|수다|점심|커피/.test(st)) return ACT.rest;
+  if (/이동|외출|출장|퇴근/.test(st)) return ACT.away;
+  const room = m.room || "work";
+  if (room === "meeting") return ACT.meeting;
+  if (room === "lounge") return ACT.rest;
+  return ACT.work;
+}
+
 const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
 const LS_ME = "pickleOffice.mid";
 const LS_MODE = "pickleOffice.mode";
@@ -57,7 +345,10 @@ const state = {
   selDate: ymd(new Date()),
   seededTried: false,
   connected: false,
-  addJoin: false
+  addJoin: false,
+  addAnimal: "rabbit",
+  myAnimal: null,
+  myColor: null
 };
 
 /* ---------------------------------------------------------
@@ -128,11 +419,11 @@ function seed() {
     "meta/seeded": true,
     "meta/createdAt": now,
     "members/m_hajun": {
-      name: "황하준", pickle: "앙고", color: "#B39DDB", consonant: "ㅇ",
+      name: "황하준", pickle: "앙고", color: "#B39DDB", consonant: "ㅇ", animal: "fox",
       role: "공군본부 · 전력기획", room: "work", status: "📊 일정 조율 중", lastSeen: 0
     },
     "members/m_ara": {
-      name: "송애라", pickle: "애라 님 피클", color: "#E0A9A1", consonant: "ㅇ",
+      name: "송애라", pickle: "애라 님 피클", color: "#E0A9A1", consonant: "ㅇ", animal: "rabbit",
       role: "우리 가족 · 살림·일정", room: "lounge", status: "☕ 수다 타임", lastSeen: 0
     },
     "tasks/t1": { title: "11/28 오전 청주 동행 — 시간·차량 확정", who: "m_hajun", done: false, ts: now },
@@ -210,11 +501,12 @@ function renderMap() {
     host.innerHTML = here.slice(0, SLOTS[rid].length).map((m, i) => {
       const [l, t] = SLOTS[rid][i];
       const on = isOnline(m);
+      const act = activityOf(m);
       const bubble = m.status ? `<span class="bubble">${esc(m.status)}</span>` : "";
       return `
-        <button class="sprite ${m.id === state.me ? "is-me" : ""}" style="left:${l}%;top:${t}%" data-mid="${esc(m.id)}" title="${esc(m.name)} · ${esc(m.status || "상태 없음")}">
+        <button class="sprite ${m.id === state.me ? "is-me" : ""}" style="left:${l}%;top:${t}%;animation-delay:-${(i * 0.9 + rid.length * 0.4).toFixed(1)}s" data-mid="${esc(m.id)}" title="${esc(m.name)} · ${esc(animalLabel(m))} · ${esc(act.label)}">
           ${bubble}
-          <span class="avatar" style="--c:${esc(m.color || "#B39DDB")}">${esc(memberChar(m))}${on ? '<span class="on-dot"></span>' : ""}</span>
+          <span class="pet">${petSVG(m)}${on ? '<span class="on-dot"></span>' : ""}<span class="act-badge" title="${esc(act.label)}">${act.emoji}</span></span>
           <span class="sname">${esc(m.pickle || m.name)}</span>
         </button>`;
     }).join("");
@@ -226,13 +518,11 @@ function renderMap() {
   // my bar
   const m = meMember();
   if (m) {
-    $("#meAvatar").textContent = memberChar(m);
-    $("#meAvatar").style.setProperty("--c", m.color || "#B39DDB");
+    $("#meAvatar").innerHTML = petSVG(m);
     $("#meName").textContent = m.pickle ? `${m.name} · ${m.pickle}` : m.name;
     $("#statusInput").value = m.status || "";
   } else {
-    $("#meAvatar").textContent = "·";
-    $("#meAvatar").style.setProperty("--c", "#EDE3D3");
+    $("#meAvatar").innerHTML = "";
     $("#meName").textContent = "아직 정하지 않음";
   }
 
@@ -270,7 +560,7 @@ function renderChat() {
     const m = member(msg.mid);
     return `
       <div class="msg ${mine ? "is-mine" : ""}">
-        <span class="avatar" style="--c:${esc(memberColor(msg.mid))}">${esc(memberChar(m))}</span>
+        <span class="pet pet-sm">${petSVG(m)}</span>
         <div class="msg-body">
           <div class="msg-meta">
             <b>${esc(m ? (m.pickle || m.name) : "지난 멤버")}</b>
@@ -336,6 +626,114 @@ function renderDash() {
           : `<span class="muted">아직 아무도 없어요</span>`}</div>
       </div>`;
   }).join("");
+
+  renderUsage();
+}
+
+/* ---------------------------------------------------------
+   render: pickle usage
+   --------------------------------------------------------- */
+const USAGE_METRICS = [
+  { k: "chats", label: "대화" },
+  { k: "tasks", label: "할 일" },
+  { k: "briefings", label: "브리핑" },
+  { k: "automations", label: "자동화" }
+];
+
+function num(v) {
+  const n = Number(v);
+  return Number.isFinite(n) && n > 0 ? Math.round(n) : 0;
+}
+
+function usageOf(id) {
+  const m = member(id) || {};
+  const today = ymd(new Date());
+  const chats = list(state.data.chat).filter((x) => x.mid === id && x.ts && ymd(new Date(x.ts)) === today).length;
+  const tasks = list(state.data.tasks).filter((t) => t.who === id && t.done).length;
+  const plans = list(state.data.schedule).filter((s) => s.who === id && s.ts && ymd(new Date(s.ts)) === today).length;
+  const u = m.usage || {};
+  const briefings = num(u.briefings);
+  const automations = num(u.automations);
+  return {
+    chats, tasks, plans, briefings, automations,
+    total: chats + tasks + briefings + automations,
+    note: u.note || "",
+    updatedAt: Number(u.updatedAt) || 0
+  };
+}
+
+function ago(ts) {
+  if (!ts) return "";
+  const diff = Date.now() - ts;
+  if (diff < 60000) return "방금 전";
+  const min = Math.round(diff / 60000);
+  if (min < 60) return `${min}분 전`;
+  const hr = Math.round(min / 60);
+  if (hr < 24) return `${hr}시간 전`;
+  return `${Math.round(hr / 24)}일 전`;
+}
+
+function usageBadge(total) {
+  if (total >= 12) return { txt: "🔥 왕성", cls: "hot" };
+  if (total >= 5) return { txt: "⚡ 활발", cls: "warm" };
+  if (total >= 1) return { txt: "🌱 시작", cls: "calm" };
+  return { txt: "🌙 대기", cls: "idle" };
+}
+
+function renderUsage() {
+  const grid = $("#usageGrid");
+  if (!grid) return;
+  const members = list(state.data.members);
+  const data = members.map((m) => ({ m, u: usageOf(m.id) }));
+  const max = {};
+  USAGE_METRICS.forEach(({ k }) => { max[k] = Math.max(1, ...data.map((d) => d.u[k])); });
+
+  grid.innerHTML = data.length ? data.map(({ m, u }) => {
+    const badge = usageBadge(u.total);
+    const rows = USAGE_METRICS.map((met) => {
+      const v = u[met.k];
+      const w = v ? Math.max(8, Math.round((v / max[met.k]) * 100)) : 0;
+      return `<div class="uc-row"><span class="lbl">${met.label}</span><span class="bar ${met.k}"><i style="width:${w}%"></i></span><span class="num">${v}</span></div>`;
+    }).join("");
+    const foot = u.updatedAt
+      ? `🕒 ${esc(memberPickle(m.id))} 기록 · ${ago(u.updatedAt)}${u.note ? " · " + esc(u.note) : ""}`
+      : "🕒 아직 기록 없음 · 아래에서 기록할 수 있어요";
+    return `
+      <div class="usage-card">
+        <div class="uc-head">
+          <span class="pet">${petSVG(m)}</span>
+          <div class="uc-id">
+            <b>${esc(m.name)}${m.id === state.me ? ' <span class="tag-me">나</span>' : ""}</b>
+            <span>${esc(m.pickle || "")} · ${esc(animalLabel(m))}</span>
+          </div>
+          <span class="uc-badge ${badge.cls}">${badge.txt}</span>
+        </div>
+        <div class="uc-total"><b>${u.total}</b><span>함께 한 일 합계</span></div>
+        <div class="uc-rows">${rows}</div>
+        <div class="uc-foot ${u.updatedAt ? "" : "is-empty"}">${foot}</div>
+      </div>`;
+  }).join("") : `<p class="empty">멤버가 없어요.</p>`;
+
+  const me = meMember();
+  const who = $("#usageWho");
+  if (who) who.textContent = me ? `${me.name} · ${me.pickle || "피클"}` : "먼저 참여자를 골라 주세요";
+  const briefEl = $("#uBrief"), autoEl = $("#uAuto"), noteEl = $("#uNote");
+  if (!briefEl) return;
+  const u = (me && me.usage) || {};
+  if (me && document.activeElement !== briefEl) briefEl.value = num(u.briefings);
+  if (me && document.activeElement !== autoEl) autoEl.value = num(u.automations);
+  if (me && document.activeElement !== noteEl) noteEl.value = u.note || "";
+}
+
+async function saveUsage(brief, auto, note) {
+  if (!meMember()) { openWho(); return false; }
+  await update(ref(db, `${OFFICE}/members/${state.me}/usage`), {
+    briefings: Math.min(999, num(brief)),
+    automations: Math.min(999, num(auto)),
+    note: String(note || "").slice(0, 60),
+    updatedAt: serverTimestamp()
+  });
+  return true;
 }
 
 /* ---------------------------------------------------------
@@ -425,14 +823,16 @@ function renderMembers() {
   const members = list(state.data.members);
   $("#memberGrid").innerHTML = members.length ? members.map((m) => `
     <div class="member">
-      <span class="avatar" style="--c:${esc(m.color || "#B39DDB")}">${esc(memberChar(m))}</span>
+      <span class="pet pet-md">${petSVG(m)}</span>
       <div class="m-main">
         <div class="m-name">${esc(m.name)} ${m.id === state.me ? '<span class="tag-me">나</span>' : ""} ${isOnline(m) ? '<span class="tag-on">ON</span>' : '<span class="tag-off">OFF</span>'}</div>
         <div class="pickle">${esc(m.pickle || "")}</div>
         <div class="role">${esc(m.role || "")}</div>
         <div class="m-foot">
           <span class="who-tag"><i style="background:${ROOMS[m.room] ? ROOMS[m.room].dot : "#C9BCAC"}"></i>${esc(ROOMS[m.room] ? ROOMS[m.room].name : "이동 중")}</span>
+          <span class="who-tag">${esc(animalLabel(m))}</span>
           ${m.status ? `<span class="who-tag">${esc(m.status)}</span>` : ""}
+          ${m.id === state.me ? '<button class="chip-mini" data-animalme="1">동물 바꾸기</button>' : ""}
         </div>
       </div>
       ${members.length > 1 ? `<button class="x" data-delmember="${esc(m.id)}" aria-label="멤버 삭제">×</button>` : ""}
@@ -504,7 +904,7 @@ function openWho() {
   const members = list(state.data.members);
   $("#whoList").innerHTML = members.length ? members.map((m) => `
     <button class="who-btn" data-pick="${esc(m.id)}">
-      <span class="avatar" style="--c:${esc(m.color || "#B39DDB")}">${esc(memberChar(m))}</span>
+      <span class="pet pet-sm">${petSVG(m)}</span>
       <span>
         <span class="wname">${esc(m.name)}</span>
         <span class="wpickle">${esc(m.pickle || "")} ${m.role ? "· " + esc(m.role) : ""}</span>
@@ -516,23 +916,54 @@ function openWho() {
 function openAdd(join = false) {
   state.addJoin = join;
   $("#addHint").textContent = join
-    ? "초대받으셨네요! 이름과 피클 이름만 정하면 바로 합류해요."
-    : "이름과 피클 이름만 정하면 바로 합류해요.";
+    ? "초대받으셨네요! 이름·동물만 정하면 바로 합류해요."
+    : "이름과 피클 이름, 동물만 정하면 바로 합류해요.";
   $("#addForm").reset();
   $("#fConsonant").value = "ㅇ";
   $("#fRoom").value = "work";
   selectedColor = PALETTE[Math.floor(Math.random() * PALETTE.length)];
+  state.addAnimal = ANIMAL_KEYS[Math.floor(Math.random() * ANIMAL_KEYS.length)];
   renderSwatches();
+  renderAnimalGrid(state.addAnimal, selectedColor, "#animalGrid");
   $("#addModal").hidden = false;
   setTimeout(() => $("#fName").focus(), 40);
+}
+
+function openAnimal() {
+  const m = meMember();
+  if (!m) return openWho();
+  state.myAnimal = memberAnimal(m);
+  state.myColor = m.color || PALETTE[0];
+  renderSwatches("#swatchesMine", state.myColor);
+  renderAnimalGrid(state.myAnimal, state.myColor, "#animalGridMine");
+  $("#animalModal").hidden = false;
+}
+
+async function saveAnimal() {
+  if (!meMember()) return openWho();
+  await update(ref(db, `${OFFICE}/members/${state.me}`), { animal: state.myAnimal, color: state.myColor });
+  closeModal($("#animalModal"));
+  toast(`${ANIMALS[state.myAnimal].name}으로 바꿨어요`);
+}
+
+function renderAnimalGrid(sel, color, target) {
+  const host = $(target);
+  if (!host) return;
+  host.innerHTML = ANIMAL_KEYS.map((k) => `
+    <button type="button" class="animal-pick ${k === sel ? "is-sel" : ""}" data-animal="${k}" aria-pressed="${k === sel}" title="${esc(ANIMALS[k].name)}">
+      <span class="pet">${petSVG({ animal: k, color })}</span>
+      <span>${esc(ANIMALS[k].name)}</span>
+    </button>`).join("");
 }
 
 function closeModal(el) { el.hidden = true; }
 
 let selectedColor = PALETTE[0];
-function renderSwatches() {
-  $("#swatches").innerHTML = PALETTE.map((c) =>
-    `<button type="button" class="sw ${c === selectedColor ? "is-sel" : ""}" style="background:${c}" data-color="${c}" aria-label="${c}"></button>`).join("");
+function renderSwatches(target = "#swatches", sel = selectedColor) {
+  const host = $(target);
+  if (!host) return;
+  host.innerHTML = PALETTE.map((c) =>
+    `<button type="button" class="sw ${c === sel ? "is-sel" : ""}" style="background:${c}" data-color="${c}" aria-label="${c}"></button>`).join("");
 }
 
 async function createMember() {
@@ -544,6 +975,7 @@ async function createMember() {
     pickle: $("#fPickle").value.trim() || name + " 님 피클",
     consonant: ($("#fConsonant").value.trim() || "ㅇ").slice(0, 1),
     color: selectedColor,
+    animal: state.addAnimal,
     role: $("#fRole").value.trim(),
     room: $("#fRoom").value || "work",
     status: $("#fStatus").value.trim(),
@@ -665,7 +1097,44 @@ function bind() {
     if (!b) return;
     selectedColor = b.dataset.color;
     renderSwatches();
+    renderAnimalGrid(state.addAnimal, selectedColor, "#animalGrid");
   });
+  $("#animalGrid").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-animal]");
+    if (!b) return;
+    state.addAnimal = b.dataset.animal;
+    renderAnimalGrid(state.addAnimal, selectedColor, "#animalGrid");
+  });
+
+  // my animal character
+  $("#editAnimal").addEventListener("click", openAnimal);
+  $("#animalClose").addEventListener("click", () => closeModal($("#animalModal")));
+  $("#animalModal").addEventListener("click", (e) => { if (e.target === $("#animalModal")) closeModal($("#animalModal")); });
+  $("#animalGridMine").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-animal]");
+    if (!b) return;
+    state.myAnimal = b.dataset.animal;
+    renderAnimalGrid(state.myAnimal, state.myColor, "#animalGridMine");
+  });
+  $("#swatchesMine").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-color]");
+    if (!b) return;
+    state.myColor = b.dataset.color;
+    renderSwatches("#swatchesMine", state.myColor);
+    renderAnimalGrid(state.myAnimal, state.myColor, "#animalGridMine");
+  });
+  $("#animalSave").addEventListener("click", () => saveAnimal().catch(() => toast("바꾸지 못했어요")));
+
+  // usage record
+  $("#usageForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    try {
+      const ok = await saveUsage($("#uBrief").value, $("#uAuto").value, $("#uNote").value);
+      if (ok) toast("사용량을 기록했어요");
+    } catch { toast("기록하지 못했어요"); }
+  });
+  $("#plusBrief").addEventListener("click", () => { $("#uBrief").value = num($("#uBrief").value) + 1; });
+  $("#plusAuto").addEventListener("click", () => { $("#uAuto").value = num($("#uAuto").value) + 1; });
   $("#addForm").addEventListener("submit", (e) => { e.preventDefault(); createMember().catch(() => toast("추가하지 못했어요")); });
 
   // invite
@@ -755,6 +1224,8 @@ function bind() {
 
   // member delete
   $("#memberGrid").addEventListener("click", async (e) => {
+    const a = e.target.closest("[data-animalme]");
+    if (a) { openAnimal(); return; }
     const b = e.target.closest("[data-delmember]");
     if (!b) return;
     const id = b.dataset.delmember;
@@ -785,6 +1256,7 @@ function applyPrefs() {
 function tickClock() { $("#clock").textContent = fmtClock(); }
 
 function main() {
+  buildSprites();
   applyPrefs();
   bind();
   tickClock();

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&family=Press+Start+2P&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261128g">
+<link rel="stylesheet" href="styles.css?v=20261128h">
 </head>
 <body>
 
@@ -77,12 +77,16 @@
           </div>
         </div>
         <p class="map-hint">클릭 공간을 열면 지시·메모·회의가 이어집니다</p>
+        <div class="map-legend">
+          <span>💻 작업 중</span><span>💬 회의 중</span><span>☕ 쉬는 중</span><span>💤 자리 비움</span>
+        </div>
       </div>
 
       <div class="panel mybar">
         <div class="mybar-head">
           <span class="label">내 자리</span>
-          <span class="me-line"><span class="mini-avatar" id="meAvatar">·</span><b id="meName">아직 정하지 않음</b></span>
+          <span class="me-line"><span class="mini-avatar" id="meAvatar"></span><b id="meName">아직 정하지 않음</b></span>
+          <button class="ghost small" id="editAnimal">내 동물</button>
           <button class="ghost small" id="switchMe">바꾸기</button>
         </div>
         <div class="chips" id="roomChips"></div>
@@ -117,6 +121,28 @@
     <!-- ============ DASHBOARD ============ -->
     <section class="view" id="view-dash">
       <div class="stats" id="stats"></div>
+
+      <div class="panel usage-panel">
+        <div class="panel-head">
+          <h2>피클 사용량</h2>
+          <span class="muted">대화·할 일은 실시간 자동 집계</span>
+        </div>
+        <p class="usage-note">피클 앱의 사용량·크레딧은 각자 비공개라 자동으로 넘어오지 않아요.
+          <b>대화·할 일</b>은 이 오피스 기록에서 바로 세고, <b>브리핑·자동화</b>는 각자 피클이 알려 준 숫자를 적어 둡니다.</p>
+        <div class="usage-grid" id="usageGrid"></div>
+        <form class="usage-form" id="usageForm" autocomplete="off">
+          <div class="usage-form-head"><b>사용량 기록</b><span class="muted" id="usageWho">—</span></div>
+          <div class="uf-row">
+            <label class="uf"><span>브리핑</span><input type="number" id="uBrief" min="0" max="999" step="1" value="0"></label>
+            <button type="button" class="mini-plus" id="plusBrief" aria-label="브리핑 1건 추가">＋1</button>
+            <label class="uf"><span>자동화</span><input type="number" id="uAuto" min="0" max="999" step="1" value="0"></label>
+            <button type="button" class="mini-plus" id="plusAuto" aria-label="자동화 1건 추가">＋1</button>
+            <label class="uf uf-wide"><span>메모</span><input id="uNote" maxlength="60" placeholder="예: 아침 브리핑 2건 · 포인트 적립"></label>
+            <button class="primary small" type="submit">기록</button>
+          </div>
+          <p class="usage-hint">피클에게 “오늘 사용량 기록해줘”라고 하면 여기에 반영됩니다. 기록한 시각이 카드 아래에 표시돼요.</p>
+        </form>
+      </div>
 
       <div class="panel">
         <div class="panel-head">
@@ -243,6 +269,9 @@
       <label class="field"><span>이름</span><input id="fName" maxlength="20" placeholder="예: 황하준" required></label>
       <label class="field"><span>피클 이름</span><input id="fPickle" maxlength="20" placeholder="예: 앙고"></label>
       <label class="field"><span>자음 · 한 글자</span><input id="fConsonant" maxlength="1" placeholder="ㅇ" value="ㅇ"></label>
+      <div class="field"><span>동물 캐릭터</span>
+        <div class="animal-grid" id="animalGrid"></div>
+      </div>
       <div class="field"><span>색</span>
         <div class="swatches" id="swatches"></div>
       </div>
@@ -264,6 +293,24 @@
 
 <div class="toast" id="toast" hidden></div>
 
-<script type="module" src="app.js?v=20261128g"></script>
+<!-- ============ MY ANIMAL MODAL ============ -->
+<div class="modal" id="animalModal" hidden>
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2>내 동물 고르기</h2>
+      <button class="ghost small" id="animalClose" aria-label="닫기">닫기</button>
+    </div>
+    <p class="muted">지도에 나타날 동물이에요. 목도리 색은 아래에서 고릅니다.</p>
+    <div class="animal-grid big" id="animalGridMine"></div>
+    <div class="field"><span>목도리 색</span>
+      <div class="swatches" id="swatchesMine"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="primary" id="animalSave">이 동물로 저장</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="app.js?v=20261128h"></script>
 </body>
 </html>
