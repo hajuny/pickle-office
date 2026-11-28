@@ -275,12 +275,12 @@ input::placeholder, textarea::placeholder{ color: #B7A897; }
 }
 .act-badge{
   position: absolute; right: -6px; bottom: 0;
-  width: 16px; height: 16px; border-radius: 50%;
+  width: 17px; height: 17px; border-radius: 50%;
   display: grid; place-items: center;
-  font-size: 9px; line-height: 1;
   background: #FFFDF8; border: 1px solid var(--line);
   box-shadow: 0 1px 3px rgba(90,70,45,.2);
 }
+.act-badge svg{ width: 12px; height: 12px; display: block; }
 .sprite .pet{ width: clamp(32px, 6.2cqw, 56px); }
 .sprite .pet::before{
   content: ""; position: absolute; left: 50%; bottom: 1px; z-index: -1;
@@ -294,10 +294,12 @@ input::placeholder, textarea::placeholder{ color: #B7A897; }
   margin-top: 7px;
 }
 .map-legend span{
+  display: inline-flex; align-items: center; gap: 4px;
   font-size: 10.5px; color: var(--ink-3);
   background: #FFFDF8; border: 1px solid var(--line); border-radius: 999px;
-  padding: 1px 8px;
+  padding: 2px 9px 2px 6px;
 }
+.map-legend svg{ width: 13px; height: 13px; display: block; }
 .sname{
   font-size: clamp(8px, 1.35cqw, 10.5px);
   color: var(--ink-2);

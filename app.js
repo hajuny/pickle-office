@@ -311,11 +311,29 @@ function animalLabel(m) {
 }
 
 const ACT = {
-  work:    { emoji: "💻", label: "작업 중" },
-  meeting: { emoji: "💬", label: "회의 중" },
-  rest:    { emoji: "☕", label: "쉬는 중" },
-  away:    { emoji: "💤", label: "자리 비움" }
+  work:    { key: "work",    label: "작업 중" },
+  meeting: { key: "meeting", label: "회의 중" },
+  rest:    { key: "rest",    label: "쉬는 중" },
+  away:    { key: "away",    label: "자리 비움" }
 };
+
+// 상태 배지 아이콘 — 이모지 대신 작은 벡터 픽토그램(어느 기기에서나 동일하게 보임)
+const ACT_ICONS = {
+  work: `<svg viewBox="0 0 12 12" aria-hidden="true"><rect x="1.4" y="2.2" width="9.2" height="6" rx="1.1" fill="#8FAE82" stroke="#56422F" stroke-width="1"/><rect x="2.7" y="3.5" width="6.6" height="3.4" rx=".4" fill="#FFFDF8"/><path d="M4.9 9.6h2.2" stroke="#56422F" stroke-width="1.2" stroke-linecap="round"/><path d="M4.2 8.2h3.6l.8 1.4H3.4z" fill="#8FAE82" stroke="#56422F" stroke-width=".9"/></svg>`,
+  meeting: `<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.6 2.6h8.8a.8.8 0 0 1 .8.8v4.4a.8.8 0 0 1-.8.8H5.4L3 11V8.6H1.6a.8.8 0 0 1-.8-.8V3.4a.8.8 0 0 1 .8-.8z" fill="#B39DDB" stroke="#56422F" stroke-width="1"/><circle cx="3.9" cy="5.6" r=".85" fill="#FFFDF8"/><circle cx="6" cy="5.6" r=".85" fill="#FFFDF8"/><circle cx="8.1" cy="5.6" r=".85" fill="#FFFDF8"/></svg>`,
+  rest: `<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.2 4.6h6.2v3.6a2.2 2.2 0 0 1-2.2 2.2H4.4a2.2 2.2 0 0 1-2.2-2.2z" fill="#E8B86B" stroke="#56422F" stroke-width="1"/><path d="M8.5 5.5h1.2a1.4 1.4 0 0 1 0 2.8H8.5" fill="none" stroke="#56422F" stroke-width="1"/><path d="M4.1 1.4c-.7.7.7 1.3 0 2M6.2 1.4c-.7.7.7 1.3 0 2" fill="none" stroke="#56422F" stroke-width=".9" stroke-linecap="round"/><path d="M2.6 10.9h5.6" stroke="#56422F" stroke-width="1" stroke-linecap="round"/></svg>`,
+  away: `<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.6 1.6a4.5 4.5 0 1 0 1.6 6.6 5.6 5.6 0 0 1-1.6-6.6z" fill="#C9BCAC" stroke="#56422F" stroke-width="1"/><path d="M9.6 1.6l.42.95.98.42-.98.42-.42.95-.42-.95-.98-.42.98-.42z" fill="#E8B86B"/></svg>`
+};
+
+function actBadge(act) {
+  return `<span class="act-badge" title="${esc(act.label)}" aria-label="${esc(act.label)}">${ACT_ICONS[act.key]}</span>`;
+}
+
+function renderLegend() {
+  const host = $("#mapLegend");
+  if (!host) return;
+  host.innerHTML = Object.values(ACT).map((a) => `<span>${ACT_ICONS[a.key]}${a.label}</span>`).join("");
+}
 
 function activityOf(m) {
   if (!m || !isOnline(m)) return ACT.away;
@@ -506,7 +524,7 @@ function renderMap() {
       return `
         <button class="sprite ${m.id === state.me ? "is-me" : ""}" style="left:${l}%;top:${t}%;animation-delay:-${(i * 0.9 + rid.length * 0.4).toFixed(1)}s" data-mid="${esc(m.id)}" title="${esc(m.name)} · ${esc(animalLabel(m))} · ${esc(act.label)}">
           ${bubble}
-          <span class="pet">${petSVG(m)}${on ? '<span class="on-dot"></span>' : ""}<span class="act-badge" title="${esc(act.label)}">${act.emoji}</span></span>
+          <span class="pet">${petSVG(m)}${on ? '<span class="on-dot"></span>' : ""}${actBadge(act)}</span>
           <span class="sname">${esc(m.pickle || m.name)}</span>
         </button>`;
     }).join("");
@@ -1255,6 +1273,7 @@ function tickClock() { $("#clock").textContent = fmtClock(); }
 
 function main() {
   buildSprites();
+  renderLegend();
   applyPrefs();
   bind();
   tickClock();
