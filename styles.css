@@ -274,14 +274,20 @@ input::placeholder, textarea::placeholder{ color: #B7A897; }
   background: #7FB069; border: 1.5px solid #FFFDF8;
 }
 .act-badge{
-  position: absolute; right: -5px; bottom: 1px;
-  width: 15px; height: 15px; border-radius: 50%;
+  position: absolute; right: -6px; bottom: 0;
+  width: 16px; height: 16px; border-radius: 50%;
   display: grid; place-items: center;
-  font-size: 8.5px; line-height: 1;
+  font-size: 9px; line-height: 1;
   background: #FFFDF8; border: 1px solid var(--line);
   box-shadow: 0 1px 3px rgba(90,70,45,.2);
 }
-.sprite .pet{ width: clamp(27px, 5.2cqw, 44px); }
+.sprite .pet{ width: clamp(32px, 6.2cqw, 56px); }
+.sprite .pet::before{
+  content: ""; position: absolute; left: 50%; bottom: 1px; z-index: -1;
+  width: 78%; height: 7px; transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(62,44,28,.32) 0%, rgba(62,44,28,.12) 55%, rgba(62,44,28,0) 72%);
+  border-radius: 50%;
+}
 .sprite.is-me .pet{ filter: drop-shadow(0 0 1.5px rgba(169,113,58,.95)) drop-shadow(0 2px 3px rgba(90,70,45,.28)); }
 .map-legend{
   display: flex; justify-content: center; flex-wrap: wrap; gap: 6px;
